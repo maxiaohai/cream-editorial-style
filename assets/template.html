@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- lang drives typography: "zh-CN" (roomier leading, no italics) or "en" -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>给长时间运行的智能体设定预算</title>
+<meta name="description" content="一句话摘要，和题图下方的导语保持一致。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"> <!-- non-blocking: the page still renders with system fonts if Google Fonts is unreachable -->
+<!-- scripts/inline_css.py replaces this line with the stylesheet -->
+<link rel="stylesheet" href="article.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="#">你的站点名</a>
+  <nav><a href="#">首页</a><a href="#" aria-current="page">文章</a><a href="#">关于</a></nav>
+</header>
+
+<div class="page">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-main">
+      <!-- tile colour: tile--heather | tile--peach | tile--cactus | tile--oat. Motif recipe: references/hero-tile.md -->
+      <div class="tile tile--heather" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="cut" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="36"/></filter>
+            <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter>
+          </defs>
+          <g fill="#FAF9F5" filter="url(#cut)">
+            <path d="M120 250l300-60 320 40 150 250-60 330-330 90-300-110-110-290z"/>
+            <path d="M640 80l200-20 90 150-110 130-190-60z"/>
+          </g>
+          <g stroke="#141413" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">
+            <path d="M250 560a250 250 0 0 1 500 0"/>
+            <path d="M500 560L650 400"/>
+            <path d="M200 720H800"/>
+          </g>
+          <g fill="#141413" filter="url(#ink)">
+            <circle cx="500" cy="560" r="42"/><circle cx="250" cy="560" r="34"/><circle cx="750" cy="560" r="34"/><circle cx="790" cy="190" r="34"/>
+          </g>
+        </svg>
+      </div>
+      <h1>给长时间运行的智能体设定预算</h1>
+      <p class="dek">任务预算让智能体知道自己还剩多少资源，从而自己安排节奏，在用完之前把工作收尾。</p>
+    </div>
+
+    <ul class="meta">
+      <li>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5a5 5 0 0 0-2.8 9.1c.5.4.8.9.8 1.5v.4h4v-.4c0-.6.3-1.100.8-1.500A5 5 0 0 0 10 2.500zM8 15.500h4M8.800 17.500h2.400"/></svg>
+        <div><span class="label">分类</span><span class="value">工程实践</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="4" width="15" height="12.500" rx="2"/><path d="M2.500 8h15M6.500 2.500v3M13.500 2.500v3"/></svg>
+        <div><span class="label">日期</span><span class="value">2026 年 12 月 3 日</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="6.500"/><path d="M10 7.500V11l2 1.500M8 2.500h4"/></svg>
+        <div><span class="label">阅读时间</span><span class="value">6 分钟</span></div>
+      </li>
+    </ul>
+  </header>
+
+  <!-- ============ BODY ============ -->
+  <div class="wrap">
+    <nav class="toc" aria-label="目录">
+      <p class="label">目录</p>
+      <ol id="toc"></ol> <!-- filled from the h2s by the script below -->
+    </nav>
+
+    <article class="prose">
+      <!-- Open with 1–3 short paragraphs that state the news or the point. No heading before them. -->
+      <p>让智能体连续工作几个小时，最常见的失败方式并不是出错，而是在任务做到一半时被截断。这篇文章介绍任务预算：一个让智能体自己掌握节奏的简单机制。</p>
+      <p><a href="#">任务预算</a>告诉智能体它在这次任务里一共可以用多少资源，而不是在它毫不知情的情况下强行停止。</p>
+
+      <h2 id="why">为什么需要预算</h2>
+      <p>硬性上限对模型是不可见的。模型不知道上限在哪里，所以会按照资源无限来规划，直到输出在句子中间被切断。</p>
+
+      <div class="stats">
+        <div class="stat"><p class="num">79%</p><p class="desc">的长任务在有预算时能完整收尾</p></div>
+        <div class="stat"><p class="num">5%</p><p class="desc">的额外开销用于进度跟踪</p></div>
+      </div>
+
+      <p>预算解决的是知情的问题。知道还剩多少，才能决定哪些步骤值得做：</p>
+      <ul>
+        <li><strong>先做必须做的事</strong>：核心交付物排在可选的打磨之前。</li>
+        <li><strong>留出收尾的余量</strong>：总结、保存进度、说明没做完的部分。</li>
+        <li><strong>提前说明取舍</strong>：资源不够时，告诉用户砍掉了什么。</li>
+      </ul>
+
+      <h2 id="how">它是怎样工作的</h2>
+      <p>每一轮开始时，服务端把剩余预算告诉模型。模型据此决定下一步是继续探索，还是开始收尾。</p>
+
+      <!-- Diagram: inline SVG, viewBox width always 1400. Vocabulary: references/diagrams.md -->
+      <figure>
+        <svg class="diagram" viewBox="0 0 1400 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="流程图：任务进入智能体循环，循环内的模型每一轮读取剩余预算，最后输出结果。">
+          <defs>
+            <marker id="a-clay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c6613f"/></marker>
+            <marker id="a-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#87867f"/></marker>
+          </defs>
+          <text class="d-eyebrow" x="24" y="120">输入</text>
+          <rect class="d-node" x="24" y="144" width="300" height="164" rx="14"/>
+          <text class="d-title" x="174" y="218">任务</text>
+          <text class="d-sub" x="174" y="258">加上总预算</text>
+
+          <rect class="d-group" x="420" y="30" width="560" height="410" rx="18"/>
+          <text class="d-title" x="700" y="84">智能体循环</text>
+          <text class="d-sub" x="700" y="122">每一轮更新剩余量</text>
+          <rect class="d-accent" x="480" y="160" width="440" height="164" rx="14"/>
+          <text class="d-title" x="700" y="234">模型</text>
+          <text class="d-sub" x="700" y="274">看得到还剩多少</text>
+          <circle class="d-badge" cx="480" cy="160" r="19"/><text class="d-badge-n" x="480" y="168">1</text>
+          <text class="d-sub" x="700" y="392">工具调用 · 读取结果</text>
+
+          <text class="d-eyebrow" x="1076" y="120">输出</text>
+          <rect class="d-node" x="1076" y="144" width="300" height="164" rx="14"/>
+          <text class="d-title" x="1226" y="218">完整的结果</text>
+          <text class="d-sub" x="1226" y="258">附带未完成事项</text>
+          <circle class="d-badge" cx="1076" cy="144" r="19"/><text class="d-badge-n" x="1076" y="152">2</text>
+
+          <path class="d-edge" d="M324 226H476" marker-end="url(#a-clay)"/>
+          <path class="d-edge" d="M920 226H1072" marker-end="url(#a-clay)"/>
+        </svg>
+        <figcaption>预算随任务一起进入循环，模型在每一轮都能看到剩余量。</figcaption>
+      </figure>
+
+      <h3>在请求里设置预算</h3>
+      <p>预算写在 <code>output_config</code> 里，和 <code>max_tokens</code> 是两回事：</p>
+<pre><code><span class="c"># 预算是给模型看的，max_tokens 是强制上限</span>
+output_config = {
+    <span class="s">"effort"</span>: <span class="s">"high"</span>,
+    <span class="s">"task_budget"</span>: {<span class="s">"type"</span>: <span class="s">"tokens"</span>, <span class="s">"total"</span>: <span class="k">64000</span>},
+}</code></pre>
+
+      <figure class="quote">
+        <blockquote><p>“我们不再需要猜测该在哪里截断。智能体会自己说：剩下的预算只够做完这两件事。”</p></blockquote>
+        <figcaption>某团队的平台负责人</figcaption>
+      </figure>
+
+      <aside class="tip">
+        <div class="eyebrow">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 9.500V13.500M10 6.700v.1"/></svg>
+          <span>延伸阅读</span>
+        </div>
+        <div>
+          <h3>预算和上限怎么配合</h3>
+          <p>预算是建议性的，上限是强制性的。两个都设，并让上限明显高于预算，模型才有收尾的空间。</p>
+        </div>
+      </aside>
+
+      <h2 id="compare">两种做法的区别</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>做法</th><th>模型是否知情</th><th>用完时的表现</th></tr></thead>
+          <tbody>
+            <tr><td>只设硬性上限</td><td>否</td><td>输出在中途被切断</td></tr>
+            <tr><td>设定任务预算</td><td>是</td><td>提前收尾并说明未完成的部分</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="checklist">
+        <p class="head">上线前检查</p>
+        <label><input type="checkbox"><span>给每一类任务量出实际消耗，再定预算。</span></label>
+        <label><input type="checkbox"><span>硬性上限设得比预算高，留出收尾空间。</span></label>
+      </div>
+
+      <h2 id="start">开始使用</h2>
+      <p>最后一节说明怎么获得、在哪里可用、下一步看什么，用一两段话结束，不写总结式的结语。</p>
+
+      <hr>
+      <p class="small">脚注、致谢或免责声明放在分隔线之后，用小号灰字。</p>
+    </article>
+  </div>
+</div>
+
+<footer class="site-footer">© 2026 你的站点名</footer>
+
+<script>
+// Build the side TOC from the h2s and mark the section in view.
+(() => {
+  const toc = document.getElementById('toc'); if (!toc) return;
+  const heads = [...document.querySelectorAll('.prose > h2, .prose > .chapter h2')];
+  heads.forEach((h, i) => {
+    if (!h.id) h.id = 's' + (i + 1);
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + h.id; a.textContent = h.textContent.trim(); li.append(a); toc.append(li);
+  });
+  const links = [...toc.querySelectorAll('a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('is-active', l.hash === '#' + e.target.id));
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  heads.forEach(h => io.observe(h));
+})();
+</script>
+</body>
+</html>
