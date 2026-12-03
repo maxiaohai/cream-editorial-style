@@ -8,19 +8,19 @@
 
 ## 效果展示
 
-下面这篇文章由一句话的要求生成：自动驾驶普及之后，买车、停车、城市大小和拥堵会怎样变化。完整页面在 [`examples/autonomous-driving.zh-CN.html`](examples/autonomous-driving.zh-CN.html)，下载后用浏览器打开即可。
+下面这篇文章由一句话的要求生成：自动驾驶普及之后，买车、停车、城市大小和拥堵会怎样变化。完整页面在 [`examples/autonomous-driving.zh-CN.html`](examples/autonomous-driving.zh-CN.html)，下载后用浏览器打开即可。同一篇文章的英文版在 [`examples/autonomous-driving.en.html`](examples/autonomous-driving.en.html)，截图见[英文说明](README.en.md)。
 
 首屏：题图、标题、导语，右侧是分类、日期和阅读时间。
 
-![示例文章的首屏](examples/demo-hero.png)
+![示例文章的首屏](examples/demo-hero.zh-CN.png)
 
 正文中的柱状图，用内联 SVG 绘制。
 
-![示例文章中的柱状图](examples/demo-chart.png)
+![示例文章中的柱状图](examples/demo-chart.zh-CN.png)
 
 流程图，节点上的编号与正文的说明对应。
 
-![示例文章中的流程图](examples/demo-diagram.png)
+![示例文章中的流程图](examples/demo-diagram.zh-CN.png)
 
 示例文章里的数字是作者的粗略估算，只用来展示版式。
 
@@ -54,7 +54,7 @@ git clone git@github.com:maxiaohai/cream-editorial-style.git ~/.claude/skills/cr
 | `references/diagrams.md` | 正文图表的画法 |
 | `references/hero-tile.md` | 题图的画法 |
 | `scripts/inline_css.py` | 把样式表内联进文章 |
-| `examples/` | 示例文章和截图 |
+| `examples/` | 中英文示例文章和截图 |
 
 `SKILL.md` 和 `references/` 下的文件是写给模型看的指令，保持英文。
 
