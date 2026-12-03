@@ -6,6 +6,24 @@ A Claude Code skill that writes an article and renders it as one self-contained 
 >
 > **非官方项目。** 本项目与 Anthropic 没有任何关联，也未获其认可或授权。“Claude”和“Anthropic”是 Anthropic, PBC 的商标，此处仅用于说明风格的灵感来源和本 skill 的运行环境。
 
+## Demo
+
+An article written and laid out by the skill from a one-line prompt (in Chinese): what widespread autonomous driving does to car ownership, parking, city size and congestion. The full page is in [`examples/autonomous-driving.zh-CN.html`](examples/autonomous-driving.zh-CN.html); download it and open it in a browser.
+
+The hero: tile, headline, dek, and metadata in the margin.
+
+![Hero section of the demo article](examples/demo-hero.png)
+
+A bar chart drawn as inline SVG.
+
+![Bar chart in the demo article](examples/demo-chart.png)
+
+A flow diagram, with numbered badges that the text refers to.
+
+![Flow diagram in the demo article](examples/demo-diagram.png)
+
+The figures in the demo article are the author's rough estimates, there to show the layout.
+
 ## What is and is not in here
 
 - The stylesheet, template, diagram vocabulary and writing rules were written from scratch. The look is inspired by the articles on claude.com; no page source, illustration, logo, icon or text from that site is included.
@@ -36,6 +54,7 @@ Then ask Claude Code for an article "in cream editorial style", or run `/cream-e
 | `references/diagrams.md` | How to draw in-article figures |
 | `references/hero-tile.md` | How to draw the hero tile |
 | `scripts/inline_css.py` | Inlines the stylesheet into an article |
+| `examples/` | The demo article and its screenshots |
 
 ## License
 

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自动驾驶普及之后，城市会怎样改变</title>
+<meta name="description" content="自动驾驶把车从一件要买、要停、要养的资产变成按次取用的服务；便利是确定的，城市是否因此更通畅，取决于道路怎样定价。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/* cream-editorial-style — article stylesheet
+   Unofficial. Written from scratch; proportions inspired by the articles on claude.com (Dec 2026).
+   Not affiliated with or endorsed by Anthropic.
+   Fonts are open substitutes: the originals are proprietary. */
+
+:root {
+  /* surfaces */
+  --bg: #faf9f5;
+  --bg-2: #f5f4ed;
+  --bg-3: #f0eee6;
+  --white: #fff;
+  /* ink */
+  --ink: #141413;
+  --ink-2: #30302e;
+  --ink-3: #5e5d59;
+  --ink-4: #87867f;
+  /* lines */
+  --line: #b0aea5;
+  --line-2: #d1cfc5;
+  --line-3: #e8e6dc;
+  /* accents */
+  --clay: #d97757;
+  --clay-deep: #c6613f;
+  --clay-tint: #fbece7;
+  --peach: #ebc9b7;
+  --cactus: #bcd1ca;
+  --heather: #cbcadb;
+  --oat: #dedcd1;
+  --sky: #6a9bcc;
+  --mineral: #629987;
+  --plum: #827dbd;
+
+  --serif: "Source Serif 4", "Newsreader", "Noto Serif SC", "Songti SC", "Source Han Serif SC", Georgia, serif;
+  --sans: "DM Sans", "Inter", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --col: 633px;      /* reading column */
+  --gutter: 64px;
+  --nav-h: 80px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+img, svg, video { max-width: 100%; }
+
+/* ---------- top bar ---------- */
+.site-nav {
+  position: sticky; top: 0; z-index: 10;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 var(--gutter);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-3);
+}
+.site-nav .brand { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
+.site-nav nav { display: flex; gap: 28px; }
+.site-nav nav a { color: var(--ink-3); text-decoration: none; font-size: 15px; }
+.site-nav nav a:hover, .site-nav nav a[aria-current] { color: var(--ink); }
+
+/* ---------- page grid ---------- */
+.page { max-width: 1440px; margin: 0 auto; padding: 0 var(--gutter); }
+.hero, .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--col)) minmax(0, 1fr);
+  column-gap: 48px;
+}
+
+/* ---------- hero ---------- */
+.hero { padding: 96px 0 128px; border-bottom: 1px solid var(--line-3); align-items: end; }
+.hero-main { grid-column: 2; }
+.tile {
+  width: 176px; height: 176px; border-radius: 32px;
+  background: var(--tile-bg, var(--heather));
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 48px;
+}
+.tile svg { width: 144px; height: 144px; display: block; }
+.tile--peach { --tile-bg: var(--peach); }
+.tile--cactus { --tile-bg: var(--cactus); }
+.tile--heather { --tile-bg: var(--heather); }
+.tile--oat { --tile-bg: var(--oat); }
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(36px, 5.2vw, 52px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.dek {
+  margin: 24px 0 0;
+  font-size: clamp(19px, 2.2vw, 23px);
+  line-height: 1.5;
+  font-style: italic;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.meta { grid-column: 3; justify-self: end; width: 220px; list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.meta li { display: grid; grid-template-columns: 20px 1fr; column-gap: 12px; align-items: start; }
+.meta svg { width: 20px; height: 20px; color: var(--ink-3); margin-top: 1px; }
+.meta .label { display: block; font-size: 12px; line-height: 1.6; letter-spacing: 0.01em; color: var(--ink-3); }
+.meta .value { display: block; font-size: 15px; line-height: 1.6; }
+
+/* ---------- body layout ---------- */
+.wrap { padding: 96px 0 128px; align-items: start; }
+.toc { grid-column: 1; position: sticky; top: calc(var(--nav-h) + 32px); max-width: 190px; }
+.toc .label { margin: 0 0 12px; font-size: 12px; letter-spacing: 0.01em; color: var(--ink-3); }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: block; padding: 8px 0; font-size: 15px; line-height: 1.6; text-decoration: none; color: var(--ink-3); transition: color .3s; }
+.toc a:hover, .toc a.is-active { color: var(--ink); }
+
+/* ---------- prose ---------- */
+.prose {
+  grid-column: 2;
+  min-width: 0;
+  font-size: 20px;
+  line-height: 1.6;
+  text-wrap: pretty;
+  font-feature-settings: "pnum" on, "lnum" on, "liga" on;
+}
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose p { margin: 0 0 1.6em; }
+.prose h2, .prose h3, .prose h4 { font-family: var(--serif); font-weight: 500; text-wrap: balance; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.prose h2 { font-size: 36px; line-height: 1.3; margin: 1.5em 0 .5em; letter-spacing: -0.005em; }
+.prose h3 { font-size: 25px; line-height: 1.2; margin: 1.8em 0 .9em; }
+.prose h4 { font-size: 19px; line-height: 1.2; margin: 1.5em 0 .8em; }
+.prose strong, .prose b { font-weight: 600; }
+.prose a { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; transition: text-decoration-color .3s; }
+.prose a:hover { text-decoration-color: var(--ink); }
+.prose ul, .prose ol { margin: 0 0 1.6em; padding-left: 24px; }
+.prose li { margin: 0 0 10px; padding-left: .25ch; }
+.prose ul ul li { list-style: circle; }
+.prose hr { border: 0; border-top: 1px solid var(--line-2); margin: 64px 0; }
+.prose .small { font-size: 15px; line-height: 1.6; color: var(--ink-3); }
+
+/* inline code + code block */
+.prose code {
+  font-family: var(--mono); font-size: .9em;
+  background: var(--bg-2); border: 1px solid var(--line-3); border-radius: 4px;
+  padding: .05em .35em;
+}
+.prose pre {
+  margin: 32px 0; padding: 20px 24px;
+  background: var(--bg-2); border: 1px solid var(--line-3); border-radius: 12px;
+  overflow-x: auto; font-size: 15px; line-height: 1.6;
+}
+.prose pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.prose pre .c { color: var(--ink-4); }          /* comment */
+.prose pre .k { color: var(--clay-deep); }      /* keyword / emphasis */
+.prose pre .s { color: var(--mineral); }        /* string */
+
+/* plain blockquote */
+.prose blockquote { margin: 32px 0; padding-left: 24px; border-left: 3px solid var(--line); color: var(--ink-2); }
+.prose blockquote p:last-child { margin-bottom: 0; }
+
+/* ---------- figures ---------- */
+.prose figure { margin: 48px 0; }
+.prose figure > img, .prose figure > svg, .prose figure > video { display: block; width: 100%; height: auto; border-radius: 12px; }
+.prose figcaption { margin-top: 12px; font-size: 15px; line-height: 1.6; color: var(--ink-3); text-align: center; }
+
+/* attributed quote */
+.prose figure.quote { margin: 32px 0; padding: 24px 0 24px 32px; border-left: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 32px; }
+.prose figure.quote blockquote { margin: 0; padding: 0; border: 0; color: var(--ink); font-family: var(--serif); }
+.prose figure.quote blockquote p { margin: 0; }
+.prose figure.quote figcaption { margin: 0; text-align: left; }
+.prose figure.quote .avatar { width: 56px; height: 56px; border-radius: 16px; object-fit: cover; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin: 32px 0; }
+.stat { padding: 24px 0 24px 32px; border-left: 1px solid var(--line-2); }
+.stat .num { margin: 0 0 12px; font-family: var(--serif); font-size: 64px; font-weight: 300; line-height: 1.1; }
+.stat .desc { margin: 0; font-size: 12px; line-height: 1.6; letter-spacing: 0.01em; color: var(--ink-3); }
+
+/* callout */
+.tip { margin: 32px 0; padding: 32px; background: var(--bg-2); border: 1px solid var(--line-3); border-radius: 12px; display: flex; flex-direction: column; gap: 24px; }
+.tip .eyebrow { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.6; letter-spacing: 0.01em; color: var(--ink-3); }
+.tip .eyebrow svg { width: 20px; height: 20px; }
+.tip h3 { margin: 0 0 16px; font-size: 25px; line-height: 1.2; }
+.tip p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-3); }
+.tip p + p { margin-top: 12px; }
+
+/* checklist */
+.checklist { margin: 32px 0; border: 1px solid var(--line-3); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.checklist .head { margin: 0; padding: 16px 24px; background: var(--bg-2); border-bottom: 1px solid var(--line-3); font-family: var(--serif); font-size: 17px; line-height: 1.6; }
+.checklist label { display: flex; gap: 24px; padding: 24px; border-bottom: 1px solid var(--line-3); cursor: pointer; }
+.checklist label:last-child { border-bottom: 0; }
+.checklist input { appearance: none; flex: none; width: 20px; height: 20px; margin: 6px 0 0; background: var(--white); border: 1px solid var(--line-2); border-radius: 4px; }
+.checklist input:checked { background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.4 2.4 4.6-5' fill='none' stroke='%23faf9f5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; border-color: var(--ink); }
+
+/* chapter opener (long guides) */
+.chapter { margin: 96px 0 48px; padding-top: 64px; border-top: 1px solid var(--line); }
+.chapter h2 { margin: 0 0 24px; font-size: 44px; line-height: 1.2; }
+.chapter h2 .n { color: var(--ink-3); margin-right: .25em; }
+.chapter p { margin: 0; color: var(--ink-3); }
+
+/* in-body contents list (long guides) */
+.contents { margin: 32px 0; }
+.contents h3 { margin: 0 0 16px; font-size: 19px; }
+.contents ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-3); }
+.contents li { margin: 0; padding: 0; border-bottom: 1px solid var(--line-3); }
+.contents a { display: flex; gap: 16px; padding: 16px 0; font-size: 17px; line-height: 1.6; text-decoration: none; }
+.contents a .n { color: var(--ink-3); min-width: 28px; }
+.contents a::after { content: "↓"; margin-left: auto; color: var(--ink-3); }
+
+/* tables */
+.table-wrap { margin: 48px 0; border: 1px solid var(--line-3); border-radius: 16px; overflow-x: auto; background: var(--bg); }
+.table-wrap table { width: 100%; border-collapse: collapse; }
+.table-wrap th { padding: 12px; text-align: left; font-family: var(--serif); font-size: 17px; font-weight: 500; line-height: 1.6; background: var(--line-2); }
+.table-wrap td { padding: 16px 12px; font-size: 15px; line-height: 1.6; color: var(--ink-2); vertical-align: top; border-top: 1px solid var(--line-3); }
+.wide { position: relative; z-index: 1; width: min(1076px, 100vw - 2 * var(--gutter)); margin-left: 50%; transform: translateX(-50%); }
+
+/* ---------- diagram vocabulary (inline SVG inside <figure>) ---------- */
+svg.diagram { background: var(--bg-3); font-family: "Inter", var(--sans); }
+.d-node      { fill: #fdfcf9; stroke: var(--line-2); stroke-width: 1.5; }
+.d-accent    { fill: var(--clay-tint); stroke: var(--clay-deep); stroke-width: 1.5; }
+.d-ghost     { fill: none; stroke: var(--ink-4); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.d-group     { fill: var(--line-3); stroke: var(--line-2); stroke-width: 1.5; }
+.d-boundary  { fill: none; stroke: var(--clay-deep); stroke-width: 2.5; stroke-dasharray: 1 6; stroke-linecap: round; }
+.d-solid     { fill: var(--clay); }
+.d-dark      { fill: var(--ink); }
+.d-title     { font-size: 28px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
+.d-sub       { font-size: 24px; font-weight: 400; fill: #3d3d3a; text-anchor: middle; }
+.d-eyebrow   { font-size: 19px; font-weight: 600; letter-spacing: 2.2px; fill: #3d3d3a; text-transform: uppercase; }
+.d-eyebrow.clay { fill: var(--clay-deep); }
+.d-label     { font-size: 22px; fill: #3d3d3a; text-anchor: middle; paint-order: stroke; stroke: var(--bg-3); stroke-width: 18px; stroke-linejoin: round; }
+.d-edge      { fill: none; stroke: var(--clay-deep); stroke-width: 2.5; }
+.d-edge.gray { stroke: var(--ink-4); }
+.d-edge.dash { stroke: var(--ink-4); stroke-dasharray: 6 6; }
+.d-badge     { fill: var(--clay-deep); }
+.d-badge-n   { font-size: 22px; font-weight: 700; fill: #fff; text-anchor: middle; }
+.d-value     { font-family: var(--serif); font-size: 52px; font-weight: 400; fill: var(--ink); text-anchor: middle; }
+.d-value.clay { fill: var(--clay-deep); }
+.d-axis      { font-size: 20px; fill: #3d3d3a; text-anchor: end; }
+.d-grid      { stroke: var(--oat); stroke-width: 1.5; }
+.d-base      { stroke: var(--ink-4); stroke-width: 2; }
+.left        { text-anchor: start; }
+
+/* ---------- footer ---------- */
+.site-footer { border-top: 1px solid var(--line-3); padding: 48px var(--gutter); color: var(--ink-3); font-size: 15px; }
+
+/* ---------- Chinese typography ---------- */
+:lang(zh) .prose, .prose:lang(zh) { line-height: 1.8; }
+:lang(zh) h1, :lang(zh) .prose h2, :lang(zh) .prose h3, :lang(zh) .prose h4, :lang(zh) .chapter h2 { font-weight: 600; letter-spacing: 0; }
+:lang(zh) .dek { font-style: normal; }
+:lang(zh) .prose em { font-style: normal; font-weight: 600; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1180px) {
+  .hero, .wrap { grid-template-columns: minmax(0, var(--col)); justify-content: center; }
+  .hero-main, .prose { grid-column: 1; }
+  .toc { display: none; }
+  .meta { grid-column: 1; justify-self: start; width: auto; margin-top: 48px; grid-auto-flow: column; grid-auto-columns: max-content; gap: 32px; }
+  .wide { width: 100%; margin-left: 0; transform: none; }
+}
+@media (max-width: 720px) {
+  :root { --gutter: 24px; --nav-h: 64px; }
+  .site-nav nav { display: none; }
+  .hero { padding: 56px 0 72px; }
+  .wrap { padding: 56px 0 80px; }
+  .tile { width: 128px; height: 128px; border-radius: 24px; margin-bottom: 32px; }
+  .tile svg { width: 104px; height: 104px; }
+  .meta { grid-auto-flow: row; gap: 16px; }
+  .prose { font-size: 18px; }
+  .prose h2 { font-size: 28px; }
+  .prose h3 { font-size: 22px; }
+  .chapter h2 { font-size: 32px; }
+  .stats { grid-template-columns: 1fr; }
+  .stat .num { font-size: 52px; }
+}
+@media print {
+  .site-nav, .toc { display: none; }
+  .hero, .wrap { display: block; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="#">城市笔记</a>
+  <nav><a href="#">首页</a><a href="#" aria-current="page">文章</a><a href="#">关于</a></nav>
+</header>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="hero-main">
+      <div class="tile tile--oat" aria-hidden="true">
+        <svg viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="cut" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="1" seed="21"/><feDisplacementMap in="SourceGraphic" scale="36"/></filter>
+            <filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="1" seed="11"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter>
+          </defs>
+          <g fill="#FAF9F5" filter="url(#cut)">
+            <path d="M110 420l250-200 330-10 210 190 10 250-800 20z"/>
+            <path d="M90 730l820-30 20 130-830 30z"/>
+            <path d="M690 110l150-20 60 120-120 70-110-60z"/>
+          </g>
+          <g stroke="#141413" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink)">
+            <path d="M200 620V520l110-30 90-150h230l110 150 90 30v100"/>
+            <path d="M340 490H680"/>
+            <path d="M400 620H600"/>
+            <path d="M150 790H330M430 790H580M680 790H850"/>
+          </g>
+          <g fill="#141413" filter="url(#ink)">
+            <circle cx="310" cy="630" r="42"/><circle cx="690" cy="630" r="42"/><circle cx="790" cy="190" r="34"/>
+          </g>
+        </svg>
+      </div>
+      <h1>自动驾驶普及之后，城市会怎样改变</h1>
+      <p class="dek">车从一件要买、要停、要养的资产，变成一种按次取用的服务；便利是确定的，城市会不会因此更通畅，取决于道路怎样定价。</p>
+    </div>
+
+    <ul class="meta">
+      <li>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5a5 5 0 0 0-2.8 9.1c.5.4.8.9.8 1.5v.4h4v-.4c0-.6.3-1.100.8-1.500A5 5 0 0 0 10 2.500zM8 15.500h4M8.800 17.500h2.400"/></svg>
+        <div><span class="label">分类</span><span class="value">技术与生活</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="4" width="15" height="12.500" rx="2"/><path d="M2.500 8h15M6.500 2.500v3M13.500 2.500v3"/></svg>
+        <div><span class="label">日期</span><span class="value">2026 年 12 月 3 日</span></div>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="6.500"/><path d="M10 7.500V11l2 1.500M8 2.500h4"/></svg>
+        <div><span class="label">阅读时间</span><span class="value">8 分钟</span></div>
+      </li>
+    </ul>
+  </header>
+
+  <div class="wrap">
+    <nav class="toc" aria-label="目录">
+      <p class="label">目录</p>
+      <ol id="toc"></ol>
+    </nav>
+
+    <article class="prose">
+      <p>自动驾驶改变的首先不是开车这件事，而是拥有一辆车这件事。无人驾驶出租车已经在武汉、北京、旧金山、凤凰城等城市的部分区域收费运营。当它的覆盖范围和价格达到某个临界点，很多家庭会重新算一笔账：这辆车还值不值得买。</p>
+      <p>这篇文章讨论这笔账算完之后的四个后果。</p>
+      <p><a href="#service">车变成服务</a>：不必买车、买车位、养车，出行按次付费。</p>
+      <p><a href="#land">停车用地被腾出来</a>：城市里最大的一块闲置空间有了别的用途。</p>
+      <p><a href="#radius">城市半径变大</a>：同样的通勤时间可以住得更远，而且路上的时间归你自己。</p>
+      <p><a href="#congestion">拥堵不会自动消失</a>：这是我和常见的乐观预期分歧最大的地方。</p>
+
+      <h2 id="service">车从资产变成服务</h2>
+      <p>私家车是一件利用率很低的资产。常被引用的估算是，一辆私家车大约 95% 的时间停着不动。你为它付出的折旧、保险和车位费，在它停着的时候照样在发生。</p>
+
+      <div class="stats">
+        <div class="stat"><p class="num">95%</p><p class="desc">私家车停着不动的时间占比，常见估算</p></div>
+        <div class="stat"><p class="num">30 ㎡</p><p class="desc">一个车位加上摊到的通道，大约占用的面积</p></div>
+      </div>
+
+      <p>我按一辆 15 万元的家用车粗算过：持有 10 年，折旧每年约 1.2 万元，加上保险、能源、保养和车位月租，每年在 2.5 万到 3 万元之间。按每年开 1 万公里算，每公里 2.5 到 3 元，已经和现在的网约车价格相当。网约车的成本里司机是最大的一项，自动驾驶去掉的正是这一项。</p>
+      <p>一个每天通勤 20 公里、周末偶尔出城的家庭，在车队覆盖足够好的城市里可以不再买车。孩子上学、老人去医院、深夜从机场回家，都由同一个车队承担。</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>自己拥有一辆车</th><th>按次使用自动驾驶车队</th></tr></thead>
+          <tbody>
+            <tr><td>前期投入</td><td>车价，多数大城市还要加一个车位</td><td>无</td></tr>
+            <tr><td>固定开销</td><td>折旧、保险、车位费，不开也要付</td><td>无，不出行就不花钱</td></tr>
+            <tr><td>花掉的精力</td><td>找车位、保养、年检、处理事故</td><td>等车，高峰时可能等得更久</td></tr>
+            <tr><td>车型</td><td>一辆车应付所有场景</td><td>每次按人数和行李选车</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>这笔账有一个限制：它只在车队密度够高的地方成立。在县城和乡村，叫一辆车要等 20 分钟，私家车还会留很久。</p>
+
+      <h2 id="land">停车用地被腾出来</h2>
+      <p>每辆车在城市里需要不止一个车位：家里一个，单位一个，商场和医院再分摊一些。一个车位加上通道大约占 30 平方米，接近一间卧室加一间书房。在一二线城市，一个产权车位常常要十几万到几十万元。</p>
+      <p>共享的自动驾驶车辆送完一位乘客就去接下一位，白天不需要停在市中心。它们需要的是城市边缘的场站，用来充电、清洁和检修。市中心的地下车库、路边车位和商场停车楼，会逐步空出来。</p>
+      <p>空出来的路边车位可以变成自行车道、行道树和更宽的人行道，地下车库可以改成仓储和社区配送站。老小区受益最直接：今天被车占满的消防通道和楼间空地，可以还给住在那里的人。</p>
+
+      <aside class="tip">
+        <div class="eyebrow">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 9.500V13.500M10 6.700v.1"/></svg>
+          <span>顺带一提</span>
+        </div>
+        <div>
+          <h3>车位是一件会贬值的资产</h3>
+          <p>车位的价格建立在“每家都要有车”的前提上。如果你打算持有一个车位 20 年以上，值得把这个前提松动的可能性算进去。</p>
+        </div>
+      </aside>
+
+      <h2 id="radius">城市半径变大</h2>
+      <p>城市的大小长期受一个规律约束：人们愿意花在单程通勤上的时间大约是 30 分钟。意大利物理学家 Cesare Marchetti 在 1994 年总结了这个现象，从步行时代的古城到有地铁的现代都市，这个数字变化不大。交通工具越快，城市的半径越大。</p>
+      <p>下面的图是一个简单的乘法：门到门平均速度乘以半小时。自动驾驶那一栏的 50 公里每小时是我的假设，前提是郊区到市区有通畅的快速路。</p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 1400 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="柱状图：30 分钟通勤能到达的距离，步行 2.5 公里，自行车 7.5 公里，地铁加接驳 15 公里，自动驾驶车 25 公里。">
+          <text class="d-eyebrow" x="24" y="50">30 分钟能到达的距离</text>
+          <g>
+            <text class="d-axis" x="92" y="108">30 km</text><path class="d-grid" d="M108 101H1352"/>
+            <text class="d-axis" x="92" y="277">15 km</text><path class="d-grid" d="M108 270H1352"/>
+            <text class="d-axis" x="92" y="446">0</text>
+          </g>
+          <path class="d-node" d="M180 438V424a14 14 0 0 1 14-14h192a14 14 0 0 1 14 14v14z"/>
+          <text class="d-value" x="290" y="395">2.5 km</text>
+          <path class="d-node" d="M480 438V368a14 14 0 0 1 14-14h192a14 14 0 0 1 14 14v70z"/>
+          <text class="d-value" x="590" y="339">7.5 km</text>
+          <path class="d-node" d="M780 438V284a14 14 0 0 1 14-14h192a14 14 0 0 1 14 14v154z"/>
+          <text class="d-value" x="890" y="255">15 km</text>
+          <path d="M1080 438V171a14 14 0 0 1 14-14h192a14 14 0 0 1 14 14v267z" fill="#c6613f"/>
+          <text class="d-value clay" x="1190" y="142">25 km</text>
+          <path class="d-base" d="M108 438H1352"/>
+          <text class="d-title" x="290" y="484">步行</text>
+          <text class="d-sub" x="290" y="522">5 km/h</text>
+          <text class="d-title" x="590" y="484">自行车</text>
+          <text class="d-sub" x="590" y="522">15 km/h</text>
+          <text class="d-title" x="890" y="484">地铁加接驳</text>
+          <text class="d-sub" x="890" y="522">30 km/h</text>
+          <text class="d-title" x="1190" y="484">自动驾驶车</text>
+          <text class="d-sub" x="1190" y="522">50 km/h，假设值</text>
+        </svg>
+        <figcaption>半径从 15 公里扩大到 25 公里，可居住的面积变成原来的 2.8 倍。速度均为门到门平均值的示意。</figcaption>
+      </figure>
+
+      <p>速度只是一半。更大的变化是 30 分钟这个常数本身可能松动。自己开车的 40 分钟是损耗，坐在自动驾驶车里的 40 分钟可以用来回邮件、吃早饭或者睡觉。一个在市区上班的工程师，可能愿意接受单程 50 分钟，换一套带院子的房子。</p>
+      <p>这对房价的含义是，中心和郊区之间的价差会收窄。靠近地铁站的溢价会下降，因为从家到地铁站的最后几公里不再是问题。</p>
+      <p>我对这一点有保留。城市摊得更大，意味着更多的道路、管网和更长的每一次出行。通勤可以在车里度过，不等于这段时间没有代价：每天多出的 40 分钟，是从陪家人和睡觉的时间里拿走的。</p>
+
+      <h2 id="congestion">拥堵不会自动消失</h2>
+      <p>常见的预期是共享车队让路上的车变少，城市自然通畅。我认为前半句对，后半句不一定。停着的车会变少，行驶中的车未必。</p>
+      <p>交通研究里有一个反复被验证的现象：道路的使用成本下降，使用量就上升，直到重新堵上。修路是这样，自动驾驶降低出行成本也是这样。此外还有两个新增的来源：送完乘客空驶去接下一单的车，以及过去不开车的人，包括老人、孩子和没有驾照的人，现在都可以出行。早晚高峰时所有人仍然朝同一个方向走，共享并不能削平这个峰。</p>
+
+      <figure>
+        <svg class="diagram" viewBox="0 0 1400 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="流程图：出行成本下降导致出行和空驶增加，进而让道路重新拥堵；拥堵收费和拼车作用于中间一环。">
+          <defs>
+            <marker id="f2-clay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c6613f"/></marker>
+            <marker id="f2-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#87867f"/></marker>
+          </defs>
+          <text class="d-eyebrow" x="24" y="56">没有干预时</text>
+          <rect class="d-node" x="24" y="80" width="300" height="164" rx="14"/>
+          <text class="d-title" x="174" y="154">每公里更便宜</text>
+          <text class="d-sub" x="174" y="194">不用司机，不用停车</text>
+
+          <rect class="d-node" x="550" y="80" width="300" height="164" rx="14"/>
+          <text class="d-title" x="700" y="154">出行和空驶增加</text>
+          <text class="d-sub" x="700" y="194">新乘客，更长的路</text>
+          <circle class="d-badge" cx="550" cy="80" r="19"/><text class="d-badge-n" x="550" y="88">1</text>
+
+          <rect class="d-node" x="1076" y="80" width="300" height="164" rx="14"/>
+          <text class="d-title" x="1226" y="154">道路重新堵上</text>
+          <text class="d-sub" x="1226" y="194">高峰尤其明显</text>
+
+          <path class="d-edge gray" d="M324 162H546" marker-end="url(#f2-gray)"/>
+          <path class="d-edge gray" d="M850 162H1072" marker-end="url(#f2-gray)"/>
+
+          <rect class="d-accent" x="550" y="400" width="300" height="164" rx="14"/>
+          <text class="d-title" x="700" y="474">拥堵收费和拼车</text>
+          <text class="d-sub" x="700" y="514">按时段、路段、空座计价</text>
+          <circle class="d-badge" cx="550" cy="400" r="19"/><text class="d-badge-n" x="550" y="408">2</text>
+
+          <path class="d-edge" d="M700 400V248" marker-end="url(#f2-clay)"/>
+          <text class="d-label" x="700" y="332">抑制</text>
+        </svg>
+        <figcaption>技术降低出行成本，价格决定省下来的道路空间会不会被新增的出行填满。</figcaption>
+      </figure>
+
+      <p>图中第 1 步是技术自己会带来的结果，第 2 步需要城市主动去做。自动驾驶车队恰好让第 2 步变得可行：每辆车的位置、路线和载客数都是已知的，按时段和路段收费、对空驶和单人乘坐收得更高、对拼车收得更低，在技术上没有障碍。</p>
+      <p>所以我的判断是，“城市不再拥挤”可以实现，但它是一个政策结果，不是技术的副产品。同样的车队，在不收拥堵费的城市会让路更堵，在定价合理的城市会让路更空。大运量的地铁和公交在主干线上仍然不可替代，自动驾驶车最适合做的是它们两端的接驳。</p>
+
+      <h2 id="people">我更在意的几件事</h2>
+      <p>除了上面四个后果，还有几件事在讨论里出现得少，我认为同样重要。</p>
+      <ul>
+        <li><strong>以开车为生的人</strong>：网约车、出租车、货运和代驾司机是一个很大的就业群体，很多人把它当作失业时的缓冲。这份缓冲消失的速度，会比新岗位出现的速度快。</li>
+        <li><strong>原本出不了门的人</strong>：对不能开车的老人、视障者和未成年人，自动驾驶带来的不是便利，而是独立。这是我最看重的一项收益。</li>
+        <li><strong>出行数据</strong>：车队知道每个人几点去了哪里。谁能看到这些数据、保存多久，需要在普及之前定下规则。</li>
+        <li><strong>车队的所有权</strong>：如果一座城市的出行由一两家公司承担，价格和服务范围就由它们决定。城市需要保留公共交通和准入规则这两个筹码。</li>
+      </ul>
+      <p>安全是另一个要分开看的问题。自动驾驶在统计上可以比人类驾驶更安全，但社会对机器出错的容忍度比对人低得多，这会拖慢普及的速度。我认为这种严格是合理的。</p>
+
+      <h2 id="plan">现在可以怎么打算</h2>
+      <p>普及的节奏会因城市而异：先是气候好、道路规整的新区，然后是主城区，最后才是县城和乡村。从“部分区域可用”到“可以不买车”，我估计大城市还需要十年左右，这个数字的不确定性很大。</p>
+      <p>在这之前，有几个个人决定可以把它考虑进去。</p>
+      <ul>
+        <li><strong>买车位</strong>：自用可以，当作长期保值的资产要谨慎。</li>
+        <li><strong>换车</strong>：按自己城市车队的覆盖进度决定，覆盖快的城市可以把现有的车多开几年。</li>
+        <li><strong>选住处</strong>：靠近快速路入口的远郊，价值可能被低估；只靠地铁站支撑溢价的位置，优势会缩小。</li>
+        <li><strong>关注本地政策</strong>：拥堵收费、车队准入和停车用地改造的方案，决定你所在的城市走向哪一种结果。</li>
+      </ul>
+
+      <hr>
+      <p class="small">文中的养车成本、通勤速度和普及时间均为作者的粗略估算，仅用于说明量级，不构成购车、购房或投资建议。</p>
+    </article>
+  </div>
+</div>
+
+<footer class="site-footer">© 2026 城市笔记</footer>
+
+<script>
+(() => {
+  const toc = document.getElementById('toc'); if (!toc) return;
+  const heads = [...document.querySelectorAll('.prose > h2, .prose > .chapter h2')];
+  heads.forEach((h, i) => {
+    if (!h.id) h.id = 's' + (i + 1);
+    const li = document.createElement('li'), a = document.createElement('a');
+    a.href = '#' + h.id; a.textContent = h.textContent.trim(); li.append(a); toc.append(li);
+  });
+  const links = [...toc.querySelectorAll('a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(l => l.classList.toggle('is-active', l.hash === '#' + e.target.id));
+  }), { rootMargin: '-20% 0px -70% 0px' });
+  heads.forEach(h => io.observe(h));
+})();
+</script>
+</body>
+</html>
